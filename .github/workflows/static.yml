@@ -25,10 +25,16 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      - name: Prepare redesigned portfolio
+        run: |
+          mkdir -p site-output
+          cp portfolio-github/{video-1.mp4,video-3.mp4,video-5.mp4,video-6.mp4,poster-1.webp,poster-3.webp,poster-5.webp,poster-6.webp,hero-loop.mp4} site-output/
+          cp -a portfolio-github/dimko-visuals-update/. site-output/
+          test -f site-output/index.html
       - name: Upload portfolio
         uses: actions/upload-pages-artifact@v3
         with:
-          path: './portfolio-github'
+          path: './site-output'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
